@@ -1,1 +1,9 @@
-Welcome to the ftp-sync wiki!
+Welcome to the wiki!
+
+### [[Home]]
+
+* [[Requirements]]
+* [[Installation]]
+* [[Configuration]]
+* [[Usage]]
+* [[Troubleshooting]]
