@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [awk: line 1: syntax error at or near](#awk-line-1-syntax-error-at-or-near)
+- [Synology Network Attached Storage](#synology-network-attached-storage)
+  - [bootstrap, ipkg](#bootstrap-ipkg)
+  - [bash](#bash)
+  - [coreutils](#coreutils)
+  - [sqlite](#sqlite)
+  - [nail](#nail)
+  - [wget](#wget)
+  - [crontab](#crontab)
+  - [sudo](#sudo)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## awk: line 1: syntax error at or near
 
 If you have this kind of error with awk, enter this command to check your version of awk :
@@ -163,4 +179,49 @@ OR
 
 ```console
 $ synoservice -restart crond
+```
+
+### sudo
+
+If you want to launch ftp-sync as sudoer you have to install sudo from ipkg :
+
+```console
+$ ipkg install sudo
+```
+
+If you get the following error when running as sudo :
+
+```
+$ sudo echo $(/usr/bin/id -run)
+sudo: unable to dlopen /opt/libexec/sudoers.so: (null)
+sudo: fatal error, unable to load plugins
+```
+
+There is maybe a dependency issue not available in `/usr/lib32`.<br />
+You have to install the binutils and check the missing dependencies on `sudoers.so` :
+
+```
+$ ipkg install binutils
+$ objdump -x /opt/libexec/sudoers.so | grep NEEDED
+  NEEDED               libcrypt.so.1
+  NEEDED               libdl.so.2
+  NEEDED               libz.so.1
+  NEEDED               libc.so.6
+```
+
+Then check if these dependencies are available in `/usr/lib32`.<br />
+In my test case on DSM 6, the `libz.so.1` was not present :
+
+```
+$ locate libz.so.1
+/usr/lib/libz.so.1
+/usr/lib/libz.so.1.2.8
+```
+
+So i had to create a symlink in `/usr/lib32` :
+
+```
+$ ln -s /usr/lib/libz.so.1 /usr/lib32/libz.so.1
+$ sudo echo $(/usr/bin/id -run)
+root
 ```
