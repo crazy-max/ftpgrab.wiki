@@ -1,3 +1,4 @@
+* Need to be root or sudoer.
 * [awk](http://en.wikipedia.org/wiki/Awk) is required.
 * [nawk](http://linux.die.net/man/1/nawk) is required.
 * [gawk](http://www.gnu.org/software/gawk/) is required.

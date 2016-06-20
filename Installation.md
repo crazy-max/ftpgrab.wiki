@@ -1,4 +1,4 @@
-Before installing ftp-sync, check the [Requirements](../../wiki/Requirements), then execute the following commands to download the script :
+Before installing ftp-sync, check the [[Requirements]], then execute the following commands to download the script :
 ```console
 $ mkdir -p /etc/ftp-sync/ /var/log/ftp-sync/
 $ wget https://raw.github.com/crazy-max/ftp-sync/master/ftp-sync.sh -O /etc/init.d/ftp-sync --no-check-certificate
