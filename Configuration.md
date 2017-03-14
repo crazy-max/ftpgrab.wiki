@@ -207,7 +207,7 @@ Example: `DL_RESUME=0`
 * **required**
 * default value `0`
 
-Shuffle file/folder listing (more info on PR #25).<br />
+Shuffle file/folder listing (more info on [PR #25](https://github.com/crazy-max/ftp-sync/pull/25#issue-198052599)).<br />
 Example: `DL_SHUFFLE=0`
 
 ### DL\_HIDE\_SKIPPED
