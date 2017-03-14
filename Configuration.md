@@ -28,6 +28,7 @@ The name of the config file (`seedbox`) will be used during the process to creat
   - [DL\_REGEX](#dl_regex)
   - [DL\_RETRY](#dl_retry)
   - [DL\_RESUME](#dl_resume)
+  - [DL\_SHUFFLE](#dl_shuffle)
   - [DL\_HIDE\_SKIPPED](#dl_hide_skipped)
   - [DL\_HIDE\_PROGRESS](#dl_hide_progress)
   - [DL\_CREATE\_BASEDIR](#dl_create_basedir)
@@ -200,6 +201,14 @@ Example: `DL_RETRY=3`
 
 Resume partially downloaded file.<br />
 Example: `DL_RESUME=0`
+
+### DL\_SHUFFLE
+
+* **required**
+* default value `0`
+
+Shuffle file/folder listing (more info on PR #25).<br />
+Example: `DL_SHUFFLE=0`
 
 ### DL\_HIDE\_SKIPPED
 

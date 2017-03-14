@@ -29,6 +29,7 @@ Next you will have to edit your config file `/opt/ftp-sync/conf/seedbox.conf` :
 
 * Remove lines starting with `LOGS_DIR=`, `PID_FILE=` and `HASH_DIR=`
 * Add a new line before `EMAIL_LOG=` with `DIR_DEST="/tmp/seedbox"` (replace `/tmp/seedbox` to your destination folder)
+* Add a new line after `DL_RESUME=` with `DL_SHUFFLE=0`
 
 If you have a cron, do not forget to replace the argument to the config file of your choice :
 
