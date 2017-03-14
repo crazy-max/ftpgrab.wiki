@@ -1,12 +1,14 @@
-Before running the script, you must change some vars in the config file `/etc/ftp-sync/ftp-sync.conf` :
+Before running the script, you must copy the config file `/opt/ftp-sync/ftp-sync.conf` to `/opt/ftp-sync/conf/seedbox.conf`.
+
+Here i have named the config file `seedbox.conf`. You can name it like you want but it has to be unique!
+
+The name of the config file (`seedbox`) will be used during the process to create the PID file, the logs files and the hash file so be careful with it!
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
-
-- [Misc](#misc)
-  - [LOGS\_DIR](#logs_dir)
-  - [PID\_FILE](#pid_file)
+- [General](#general)
+  - [DIR\_DEST](#dir_dest)
   - [EMAIL\_LOG](#email_log)
   - [DEBUG](#debug)
 - [FTP](#ftp)
@@ -33,27 +35,18 @@ Before running the script, you must change some vars in the config file `/etc/ft
   - [HASH\_ENABLED](#hash_enabled)
   - [HASH\_TYPE](#hash_type)
   - [HASH\_STORAGE](#hash_storage)
-  - [HASH\_DIR](#hash_dir)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-## Misc
+## General
 
-### LOGS\_DIR
-
-* **required**
-* default value `/var/log/ftp-sync`
-
-Path to save ftp-sync logs.<br />
-Example: `LOGS_DIR="/var/log/ftp-sync"`
-
-### PID\_FILE
+### DIR\_DEST
 
 * **required**
-* default value `/var/run/ftp-sync.pid`
+* default value `/tmp/seedbox`
 
-Path to the file containing the current PID of the process.<br />
-Example: `PID_FILE="/var/run/ftp-sync.pid"`
+Path where the files will be downloaded.<br />
+Example: `DIR_DEST="/tmp/seedbox"`
 
 ### EMAIL\_LOG
 
@@ -234,7 +227,7 @@ WARNING: Highly recommended if you have multiple ftp source paths to prevent ove
 Does not work if `FTP_SOURCES="/"`.<br />
 
 Example if `DL_CREATE_BASEDIR=1` and :
-* The destination folder is `/tmp/seedbox/`
+* The destination folder is `/tmp/seedbox`
 * `FTP_SOURCES="/downloads/;/other_path/"`
 * `/downloads/` src path contains a file called `dl_file1`
 * `/other_path/` src path contains a file called `other_file2`
@@ -250,7 +243,7 @@ Example if `DL_CREATE_BASEDIR=1` and :
 ```
  
 Example if `DL_CREATE_BASEDIR=0` and :
-* The destination folder is `/tmp/seedbox/`
+* The destination folder is `/tmp/seedbox`
 * `FTP_SOURCES="/downloads/;/other_path/"`
 * `/downloads/` src path contains a file called `dl_file1`
 * `/other_path/` src path contains a file called `other_file2`
@@ -290,11 +283,3 @@ Example: `HASH_TYPE="md5"`
 The hash storage process. Can be `text` or `sqlite3`.<br />
 For the `sqlite3` method, your need to install the required package: `apt-get install sqlite3`.<br />
 Example: `HASH_STORAGE="text"`
-
-### HASH\_DIR
-
-* **required**
-* default value `/etc/ftp-sync`
-
-Path where hash checksums are stored.<br />
-Example: `HASH_DIR="/etc/ftp-sync"`

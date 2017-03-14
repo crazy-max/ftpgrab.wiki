@@ -17,6 +17,7 @@
 ## awk: line 1: syntax error at or near
 
 If you have this kind of error with awk, enter this command to check your version of awk :
+
 ```console
 $ awk -W version
 GNU Awk 3.1.7
@@ -24,11 +25,13 @@ GNU Awk 3.1.7
 ```
 
 If you don't have GNU Awk (gawk), install it :
+
 ```console
 $ apt-get install gawk
 ```
 
 If you already have gawk installed on your system, check the location of awk and make a symbolic link to gawk :
+
 ```console
 $ which awk
 /usr/bin/awk
@@ -183,7 +186,7 @@ $ synoservice -restart crond
 
 ### sudo
 
-If you want to launch ftp-sync as sudoer you have to install sudo from ipkg :
+If you want to launch FTP Sync as sudoer you have to install sudo from ipkg :
 
 ```console
 $ ipkg install sudo
