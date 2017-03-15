@@ -1,10 +1,1 @@
-Welcome to the wiki!
-
-### [[Home]]
-
-* [[Requirements]]
-* [[Installation]]
-* [[Upgrade to 4.x|Upgrade-to-4.x]]
-* [[Configuration]]
-* [[Usage]]
-* [[Troubleshooting]]
+**This page has been moved to https://ftp-sync.github.io**
